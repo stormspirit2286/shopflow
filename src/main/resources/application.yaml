@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: shopflow-backend
+
+  # Database
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shopflow
+    username: shopflow_user
+    password: shopflow_pass
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+
+  # JPA
+  jpa:
+    hibernate:
+      ddl-auto: validate          # Liquibase quản lý schema, JPA chỉ validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_batch_fetch_size: 20  # Giảm N+1
+
+  # Liquibase
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  # File upload
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 50MB
+
+# Server
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# JWT
+jwt:
+  secret: your-super-secret-key-min-256-bits-long-replace-in-prod
+  access-token-expiration: 3600000      # 1 hour (ms)
+  refresh-token-expiration: 604800000   # 7 days (ms)
+
+# Cloudinary
+cloudinary:
+  cloud-name: your-cloud-name
+  api-key: your-api-key
+  api-secret: your-api-secret
+
+# Logging
+logging:
+  level:
+    com.shopflow: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql: TRACE
