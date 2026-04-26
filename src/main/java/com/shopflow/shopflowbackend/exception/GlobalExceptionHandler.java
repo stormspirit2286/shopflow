@@ -39,7 +39,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiResponse<Map<String, String>>> handleValidation(MethodArgumentNotValidException ex) {
         Map<String, String> errors = ex.getBindingResult().getFieldErrors().stream()
-                .collect(Collectors.toMap(FieldError::getField, FieldError::getDefaultMessage, (a, b) -> a));
+                .collect(Collectors.toMap(
+                        FieldError::getField,
+                        fieldError -> resolveMessage(fieldError.getDefaultMessage()),
+                        (a, b) -> a
+                ));
         return ResponseEntity.badRequest()
                 .body(ApiResponse.<Map<String, String>>builder()
                         .success(false)
@@ -48,6 +52,14 @@ public class GlobalExceptionHandler {
                         .data(errors)
                         .timestamp(Instant.now())
                         .build());
+    }
+
+    private String resolveMessage(String messageKey) {
+        try {
+            return ErrorCode.valueOf(messageKey).getMessage();
+        } catch (IllegalArgumentException e) {
+            return messageKey;
+        }
     }
 
     @ExceptionHandler(Exception.class)

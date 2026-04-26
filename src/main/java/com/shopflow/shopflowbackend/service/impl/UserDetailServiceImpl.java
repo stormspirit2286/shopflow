@@ -1,4 +1,4 @@
-package com.shopflow.shopflowbackend.service;
+package com.shopflow.shopflowbackend.service.impl;
 
 import com.shopflow.shopflowbackend.entity.User;
 import com.shopflow.shopflowbackend.repository.UserRepository;

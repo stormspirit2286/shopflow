@@ -61,3 +61,10 @@ logging:
     org.springframework.security: DEBUG
     org.hibernate.SQL: DEBUG
     org.hibernate.type.descriptor.sql: TRACE
+
+# Admin seed account
+admin:
+  username: admin
+  name: Administrator
+  email: admin@shopflow.com
+  password: Admin@12345

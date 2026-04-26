@@ -1,4 +1,4 @@
-package com.shopflow.shopflowbackend.service;
+package com.shopflow.shopflowbackend.service.impl;
 
 import com.shopflow.shopflowbackend.dto.request.LoginRequest;
 import com.shopflow.shopflowbackend.dto.request.RegisterRequest;
@@ -9,6 +9,7 @@ import com.shopflow.shopflowbackend.exception.AppException;
 import com.shopflow.shopflowbackend.exception.ErrorCode;
 import com.shopflow.shopflowbackend.repository.UserRepository;
 import com.shopflow.shopflowbackend.security.JwtService;
+import com.shopflow.shopflowbackend.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
