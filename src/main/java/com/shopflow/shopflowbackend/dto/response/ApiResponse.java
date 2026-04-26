@@ -1,6 +1,6 @@
 package com.shopflow.shopflowbackend.dto.response;
 
-
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.shopflow.shopflowbackend.exception.ErrorCode;
 import lombok.*;
 
@@ -8,6 +8,7 @@ import java.time.Instant;
 
 @Getter
 @Setter
+@JsonInclude(JsonInclude.Include.NON_NULL)
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder

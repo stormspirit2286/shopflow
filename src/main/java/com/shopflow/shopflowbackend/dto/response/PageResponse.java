@@ -11,23 +11,22 @@ import java.util.List;
 public class PageResponse<T> {
 
     private List<T> content;
-
-    private int page;        // 0-based, matches Spring Pageable
-    private int size;
+    private int pageNumber;        // 0-based, matches Spring Pageable
+    private int pageSize;
     private long totalElements;
     private int totalPages;
-    private boolean first;
-    private boolean last;
+    private boolean isFirst;
+    private boolean isLast;
 
     public static <T> PageResponse<T> of(Page<T> page) {
         return PageResponse.<T>builder()
                 .content(page.getContent())
-                .page(page.getNumber())
-                .size(page.getSize())
+                .pageNumber(page.getNumber())
+                .pageSize(page.getSize())
                 .totalElements(page.getTotalElements())
                 .totalPages(page.getTotalPages())
-                .first(page.isFirst())
-                .last(page.isLast())
+                .isFirst(page.isFirst())
+                .isLast(page.isLast())
                 .build();
     }
 }
