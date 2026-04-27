@@ -32,11 +32,10 @@ public class CategoryController {
     }
 
     @GetMapping
-    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<PageResponse<CategoryResponse>>> getAllCategory(
-            @RequestParam("pageSize") int pageSize,
-            @RequestParam("pageIndex") int pageIndex
-            ) {
+            @RequestParam(defaultValue = "0")  int pageIndex,
+            @RequestParam(defaultValue = "10") int pageSize
+    ) {
         Pageable pageable = PageRequest.of(pageIndex, pageSize);
         PageResponse<CategoryResponse> response = categoryService.findAllByPage(pageable);
         return ResponseEntity.status(HttpStatus.OK)
