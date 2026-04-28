@@ -1,10 +1,10 @@
 package com.shopflow.shopflowbackend.mapper;
 
 import com.shopflow.shopflowbackend.dto.request.CategoryCreationRequest;
+import com.shopflow.shopflowbackend.dto.response.CategoryFlatResponse;
 import com.shopflow.shopflowbackend.dto.response.CategoryResponse;
 import com.shopflow.shopflowbackend.entity.Category;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
+import org.mapstruct.*;
 
 @Mapper(componentModel = "spring")
 public interface CategoryMapper {
@@ -26,5 +26,11 @@ public interface CategoryMapper {
     @Mapping(target = "name", source = "name")
     @Mapping(target = "slug", source = "slug")
     CategoryResponse.ParentInfo toParentInfo(Category category);
+
+    @Mapping(target = "parent",   source = "parent")
+    CategoryFlatResponse toFlatResponse(Category category);
+
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    void updateEntity(CategoryCreationRequest request, @MappingTarget Category category);
 }
 

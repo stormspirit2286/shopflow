@@ -20,6 +20,8 @@ public enum ErrorCode {
     CATEGORY_NOT_EXISTED(2004,        "Category does not exist",                         HttpStatus.NOT_FOUND),
     CATEGORY_SLUG_EXISTED(2005,       "Category slug already exists",                    HttpStatus.CONFLICT),
     CATEGORY_NAME_EXISTED(2006,       "Category name already exists",                    HttpStatus.CONFLICT),
+    CATEGORY_PARENT_INVALID(2007,     "Category cannot be its own parent",               HttpStatus.BAD_REQUEST),
+    CATEGORY_HAS_CHILDREN(2008,       "Category still has active subcategories",         HttpStatus.BAD_REQUEST),
 
     UNCATEGORIZED_EXCEPTION(9999,     "An unexpected error occurred",                    HttpStatus.INTERNAL_SERVER_ERROR),
 
