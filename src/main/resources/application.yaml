@@ -50,9 +50,9 @@ jwt:
 
 # Cloudinary
 cloudinary:
-  cloud-name: your-cloud-name
-  api-key: your-api-key
-  api-secret: your-api-secret
+  cloud-name: dxtrxnxlp
+  api-key: 813551718286868
+  api-secret: X0rNE24TMQ3FblPTbX9xluQkYW0
 
 # Logging
 logging:

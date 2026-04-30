@@ -23,6 +23,18 @@ public enum ErrorCode {
     CATEGORY_PARENT_INVALID(2007,     "Category cannot be its own parent",               HttpStatus.BAD_REQUEST),
     CATEGORY_HAS_CHILDREN(2008,       "Category still has active subcategories",         HttpStatus.BAD_REQUEST),
 
+    // Product
+    PRODUCT_NAME_INVALID(3001,        "Product name must not be blank",                  HttpStatus.BAD_REQUEST),
+    PRODUCT_NAME_SIZE_INVALID(3002,   "Product name must be between 3 and 255 characters", HttpStatus.BAD_REQUEST),
+    PRODUCT_SLUG_INVALID(3003,        "Product slug must not be blank",                  HttpStatus.BAD_REQUEST),
+    PRODUCT_PRICE_INVALID(3004,       "Product price must be greater than 0",            HttpStatus.BAD_REQUEST),
+    PRODUCT_STOCK_INVALID(3005,       "Product stock quantity must be at least 0",       HttpStatus.BAD_REQUEST),
+    PRODUCT_CATEGORY_INVALID(3006,    "Product category must not be null",               HttpStatus.BAD_REQUEST),
+    PRODUCT_NOT_EXISTED(3007,         "Product does not exist",                          HttpStatus.NOT_FOUND),
+    PRODUCT_SLUG_EXISTED(3008,        "Product slug already exists",                     HttpStatus.CONFLICT),
+    PRODUCT_NAME_EXISTED(3009,        "Product name already exists",                     HttpStatus.CONFLICT),
+    PRODUCT_IMAGE_URL_INVALID(3010,   "Product image URL must not be blank",             HttpStatus.BAD_REQUEST),
+
     UNCATEGORIZED_EXCEPTION(9999,     "An unexpected error occurred",                    HttpStatus.INTERNAL_SERVER_ERROR),
 
     // Common
