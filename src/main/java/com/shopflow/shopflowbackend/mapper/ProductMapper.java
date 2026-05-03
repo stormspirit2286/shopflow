@@ -14,7 +14,6 @@ public interface ProductMapper {
 
     @Mapping(target = "id",            ignore = true)
     @Mapping(target = "category",      ignore = true)
-    @Mapping(target = "isActive",      ignore = true)
     @Mapping(target = "version",       ignore = true)
     @Mapping(target = "averageRating", ignore = true)
     @Mapping(target = "reviewCount",   ignore = true)

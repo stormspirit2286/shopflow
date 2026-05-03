@@ -2,6 +2,7 @@ package com.shopflow.shopflowbackend.exception;
 
 import com.shopflow.shopflowbackend.dto.response.ApiResponse;
 import jakarta.validation.ConstraintViolationException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.Instant;
+import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -43,6 +45,13 @@ public class GlobalExceptionHandler {
                         .timestamp(Instant.now())
                         .build());
     }
+
+        @ExceptionHandler(DataIntegrityViolationException.class)
+        public ResponseEntity<ApiResponse<Object>> handleDataIntegrityViolation(DataIntegrityViolationException ex) {
+                ErrorCode errorCode = mapDbConstraintToErrorCode(ex);
+                return ResponseEntity.status(errorCode.getHttpStatus())
+                                .body(ApiResponse.error(errorCode));
+        }
 
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<ApiResponse<Object>> handleBadCredentials(BadCredentialsException ex) {
@@ -111,4 +120,26 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(ApiResponse.error(ErrorCode.UNCATEGORIZED_EXCEPTION));
     }
+
+        private ErrorCode mapDbConstraintToErrorCode(DataIntegrityViolationException ex) {
+                String message = extractRootCauseMessage(ex).toLowerCase(Locale.ROOT);
+
+                if (message.contains("uk_products_slug")) {
+                        return ErrorCode.PRODUCT_SLUG_EXISTED;
+                }
+
+                if (message.contains("uk_products_name")) {
+                        return ErrorCode.PRODUCT_NAME_EXISTED;
+                }
+
+                return ErrorCode.UNCATEGORIZED_EXCEPTION;
+        }
+
+        private String extractRootCauseMessage(Throwable throwable) {
+                Throwable current = throwable;
+                while (current.getCause() != null && current.getCause() != current) {
+                        current = current.getCause();
+                }
+                return current.getMessage() != null ? current.getMessage() : throwable.getMessage();
+        }
 }

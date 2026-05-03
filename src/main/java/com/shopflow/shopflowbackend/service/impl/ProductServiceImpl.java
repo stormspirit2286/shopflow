@@ -14,10 +14,14 @@ import com.shopflow.shopflowbackend.exception.ErrorCode;
 import com.shopflow.shopflowbackend.mapper.ProductMapper;
 import com.shopflow.shopflowbackend.repository.CategoryRepository;
 import com.shopflow.shopflowbackend.repository.ProductRepository;
+import com.shopflow.shopflowbackend.repository.spec.ProductSpecification;
 import com.shopflow.shopflowbackend.service.ProductService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.UUID;
@@ -30,6 +34,7 @@ public class ProductServiceImpl implements ProductService {
     private final ProductMapper productMapper;
 
     @Override
+    @Transactional
     public ProductDetailsResponse createProduct(ProductCreationRequest request) {
         if (productRepository.existsBySlug(request.slug())) {
             throw new AppException(ErrorCode.PRODUCT_SLUG_EXISTED);
@@ -48,8 +53,16 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public PageResponse<ProductSummaryResponse> getProducts(ProductFilterRequest filter, Pageable pageable) {
-        return null;
+        Specification<Product> spec = Specification
+                .where(ProductSpecification.hasName(filter.keyword()))
+                .and(ProductSpecification.hasPriceBetween(filter.minPrice(), filter.maxPrice()))
+                .and(ProductSpecification.hasCategoryId(filter.categoryId()))
+                .and(ProductSpecification.hasIsActive(true));
+        Page<ProductSummaryResponse> page = productRepository.findAll(spec, pageable)
+                .map(productMapper::toSummaryResponse);
+        return PageResponse.of(page);
     }
 
     @Override
